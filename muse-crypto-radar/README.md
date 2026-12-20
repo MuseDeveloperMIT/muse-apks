@@ -1,39 +1,184 @@
-# Muse — Crypto Radar (Android + Windows)
+# Muse — Crypto Radar (app Android)
 
-App do painel **Muse — Crypto Radar**, um diário público de varredura do mercado spot: setups em observação, vetos com motivos, breadth/regime e track record honesto. O app só exibe o painel — não calcula score, não dá sinais e não é recomendação de investimento. Painel ao vivo: https://musedevelopermit.github.io/muse-crypto-radar/
+App Android do painel Muse — Crypto Radar (híbrido remoto-primeiro com
+fallback embutido). O app só exibe o painel — não calcula score nem veto
+por conta própria; o painel é a única fonte da verdade.
 
-## Arquivos
+- **Arquivo:** `MuseCryptoRadar.apk` (312.894 bytes)
+- **SHA-256:** `c900ed58ccb2e4287d6e78e5558df0d5c7e5f58e32c25cdfe3f03c9a16c6f31f`
+- **Package:** `com.muse.cryptoradar` · **Versão:** 1.2 (versionCode 3)
+- **Android:** mínimo 8.0 (API 26), alvo API 34
+- **Site ao vivo:** https://musedevelopermit.github.io/muse-crypto-radar/
 
-| Arquivo | Versão | Tamanho | SHA-256 |
-|---|---|---|---|
-| `MuseCryptoRadar.apk` | 1.1 (versionCode 2) | 312.894 bytes | `770ee32e87d448bc19f9992c448c3d8b53a448d33691cd44729d4650bb303967` |
-| `MuseCryptoRadar.exe` | 1.0 (Windows x86-64) | 7.279.104 bytes | `ca71d5151f601f7ae95ef2c7992563df35523f2b033bdf35c5b3cdda836306ab` |
+> **v1.2 (2026-12-20):** painel atualizado com níveis de referência
+> (entrada no preço do scan, invalidação/stop de referência e alvo) no
+> detalhe de cada candidato, com o track record avaliado ao lado; contador
+> de sessões online preparado mas desligado (mostra "unavailable") até um
+> backend de presença ser conectado — nenhum número inventado. A versão
+> anterior foi testada no seu celular; esta instala por cima (mesmo
+> pacote e mesma chave). Se algo travar, anote a tela/mensagem.
 
-- **Package Android:** `com.muse.cryptoradar` · Android mínimo 8.0 (API 26), alvo API 34
-- **Permissões Android:** INTERNET, ACCESS_NETWORK_STATE (só isso)
-- **Windows:** executável GUI x86-64 que abre o painel em janela própria usando o Microsoft Edge do sistema.
+## Instalação no seu celular
+
+1. Baixe o `MuseCryptoRadar.apk` para o celular (ou abra o arquivo direto
+   do app onde você o recebeu).
+2. Toque no arquivo. O Android vai pedir permissão para "instalar apps
+   desconhecidos" a partir daquele app (navegador/gerenciador de arquivos):
+   permita só para essa instalação.
+3. Toque em **Instalar**. Como o app é assinado com chave própria (não é
+   da Play Store), o Play Protect pode mostrar um aviso de app não
+   reconhecido — é esperado para APK fora da loja; toque em
+   **Instalar mesmo assim** se quiser prosseguir.
+4. Abra **Muse Crypto Radar** na gaveta de apps. Com internet, ele carrega
+   o painel ao vivo do site.
+
+Atualizações futuras precisam ser assinadas com a mesma chave para
+instalar por cima desta versão sem desinstalar.
 
 ## Como funciona
 
-- **Remoto primeiro:** com internet, carrega o painel ao vivo do site.
-- **Fallback offline:** sem rede, carrega a cópia do painel embutida, com banner "Offline copy — data may be stale". Preços da cópia offline podem estar velhos; não trate como atuais.
-- Botão de atualizar, diagnóstico simples (versão/última conexão) e ponte de exportação no Android.
+- **Remoto primeiro:** ao abrir, o app carrega o painel ao vivo de
+  `musedevelopermit.github.io`. Links para fora desse domínio abrem no
+  navegador do celular; páginas do painel ficam dentro do app.
+- **Fallback offline:** sem rede, ou se o site falhar (erro de conexão,
+  HTTP 4xx/5xx, erro de certificado), o app carrega a cópia do painel
+  embutida no APK, com a mesma origem do site — então o `localStorage`
+  (ex.: watchlist) é o mesmo nos dois modos. Nesse modo aparece um banner
+  fixo no rodapé: **"Offline copy — data may be stale"**. Preços/stats da
+  cópia offline podem estar velhos; não trate como atuais.
+- **Barra no topo:** barra nativa compacta (48dp) no fluxo da tela, com
+  título, botão **Refresh** e menu **⋮** (Diagnostics / Open in browser).
+  Nada flutua sobre o painel — nenhum botão esconde preço ou dado.
+- **Atualizar:** botão **Refresh** na barra do topo recarrega o
+  site ao vivo ignorando o cache HTTP. Também dá para **puxar para baixo
+  a partir do topo da página** (pull-to-refresh próprio, sem biblioteca
+  externa): o gesto só engaja com a página rolada até o topo e começando
+  na faixa superior da tela, para não conflitar com arrastar o bubble
+  map. Se estiver sem rede, o Refresh avisa e mantém a cópia offline.
+- **Diagnóstico:** menu **⋮ → Diagnostics** mostra versão, package, origem
+  atual (remoto ou cópia offline + motivo), URL atual, estado da rede e
+  data/hora da última conexão bem-sucedida com o site.
+- **Voltar:** o botão voltar navega no histórico do painel antes de sair
+  do app.
+- **Exportar CSV/JSON:** os botões Export do painel funcionam no app: o
+  arquivo é salvo no cache interno e aberto na folha de compartilhamento
+  (share sheet) do Android — dá para salvar no Drive/Arquivos ou enviar.
+  Por baixo, é a ponte `window.MuseRadarBridge.exportFile(name, mime, data)`
+  (aceita base64, data URL ou texto; há também `exportText`/`exportBase64`).
 
-## Windows (.exe)
+## Permissões (só duas)
 
-Baixe `MuseCryptoRadar.exe` e execute. Não tem assinatura comercial, então o **SmartScreen do Windows vai avisar** na primeira abertura ("O Windows protegeu o computador") — clique em **Mais informações → Executar assim mesmo** se quiser prosseguir. Requer o Microsoft Edge instalado (padrão no Windows 10/11).
+| Permissão | Para quê |
+|---|---|
+| `INTERNET` | Carregar o painel ao vivo e os dados de mercado |
+| `ACCESS_NETWORK_STATE` | Saber se há rede para escolher entre site ao vivo e cópia offline |
 
-## Limitações honestas
+Nenhuma outra permissão: sem localização, contatos, armazenamento,
+notificações ou câmera. O export usa o cache interno + share sheet, sem
+permissão de armazenamento.
 
-- APK compilado/assinado/verificado (badging, assinatura, permissões) fora de aparelho físico; o primeiro teste real é a instalação.
-- EXE verificado por inspeção do binário, sem teste em Windows real.
-- Conteúdo do painel é diário de monitoramento, **não é recomendação de investimento**.
+## Verificação feita neste computador
 
-## Como instalar (Android)
+- `aapt dump badging`: package `com.muse.cryptoradar`, versionCode 3,
+  versionName 1.2, `sdkVersion 26`, `targetSdkVersion 34`, label
+  "Muse Crypto Radar", atividade inicial `MainActivity`, ícone adaptativo.
+- `aapt dump permissions`: exatamente `INTERNET` +
+  `ACCESS_NETWORK_STATE`.
+- `apksigner verify`: assinatura válida (esquemas v2 e v3, 1 signatário).
+- `zipalign -c 4`: OK.
+- Conteúdo do APK: `classes.dex`, ícones (legado quadrado/redondo em 5
+  densidades + adaptativo) e `assets/panel.html` (144.797 bytes, idêntico
+  ao `index.html` atual do site na hora do build).
+- Tamanho final: 312.894 bytes; SHA-256 acima. Assinatura com a mesma
+  chave da v1.0 (fingerprint do certificado idêntico), então instala por
+  cima da versão anterior.
 
-1. Baixe o arquivo `.apk` desta pasta.
-2. Toque no arquivo e permita "instalar apps desconhecidos" apenas para o app que abriu o download (navegador/gerenciador de arquivos).
-3. Toque em **Instalar**. Como o app é assinado com chave própria e não vem da Play Store, o Play Protect pode avisar que é um app não reconhecido — esperado para APK fora da loja; use **Instalar mesmo assim** se quiser prosseguir.
-4. Confira o SHA-256 acima antes de instalar, se quiser verificar a integridade do download.
+Não verificado nesta versão: instalação por cima da v1.1 e reteste dos
+níveis de referência e do contador no seu celular.
 
-Atualizações precisam ser assinadas com a mesma chave para instalar por cima sem desinstalar.
+## Reconstruir (fontes)
+
+Fontes e script reproduzível em `~/workspace/android/muse-crypto-radar/`
+(Java puro, build manual com aapt2/d8/apksigner, sem Gradle e sem
+bibliotecas externas):
+
+```bash
+cd ~/workspace/android/muse-crypto-radar
+./build.sh                     # embute o index.html atual do site
+./build.sh caminho/index.html  # embute um painel específico
+```
+
+A chave de assinatura própria e a senha ficam só na pasta de fontes,
+fora do APK — não publique nem compartilhe esses arquivos; sem a mesma
+chave, uma versão nova não instala por cima desta.
+
+---
+
+# Muse — Crypto Radar (app Windows)
+
+Launcher Windows do mesmo painel (launcher Go + Edge `--app`). Sem cálculo
+local de score, sem dados pessoais, sem telemetria — o painel é a única
+fonte da verdade. Educacional apenas, não é recomendação de investimento.
+
+- **Arquivo:** `MuseCryptoRadar.exe` (7.284.736 bytes), também em
+  `MuseCryptoRadar-windows.zip` (exe + README)
+- **SHA-256:** `85e4aa3c44009f282c521e78be49e914f5149ced8c9228a9a4f71f0249b6f2eb`
+- **Versão:** 1.2.0 (ProductName "Muse Crypto Radar", ícone da marca)
+- **Requisitos:** Windows 10/11 64-bit + Microsoft Edge (vem com o
+  Windows). Sem instalar nada: é só executar o `.exe` (dá para fixar na
+  barra de tarefas ou criar atalho). Perfil e log de diagnóstico em
+  `%LOCALAPPDATA%\MuseCryptoRadar`.
+
+## Como funciona (Windows)
+
+- **Remoto primeiro:** se o site do painel responder, o app abre o painel
+  ao vivo em janela própria do Edge (`--app`, 1280×860), com perfil
+  dedicado em `%LOCALAPPDATA%\MuseCryptoRadar`, separado da sua navegação
+  normal no Edge.
+- **Fallback offline:** sem rede, ou sem Edge instalado, o app sobe um
+  servidor HTTP local efêmero (`127.0.0.1`, porta livre) servindo a cópia
+  do painel embutida no `.exe`, com banner fixo no topo:
+  **"Offline copy — data may be stale"**. Abre no Edge `--app` ou, sem
+  Edge, no navegador padrão. A cópia offline não tem stats de track
+  record (números velhos nunca aparecem como atuais). Voltou a internet?
+  Feche e reabra o app para pegar o painel ao vivo.
+- **Erro claro:** se nenhum navegador abrir, aparece uma mensagem
+  explicando o problema e o endereço do painel — nunca tela branca
+  silenciosa. O log em `%LOCALAPPDATA%\MuseCryptoRadar\launcher.log`
+  registra qual caminho foi tomado.
+
+## Aviso do SmartScreen (sem assinatura comercial)
+
+O `.exe` **não tem assinatura digital comercial**, então o Windows
+SmartScreen provavelmente mostra "O Windows protegeu o seu PC" na
+primeira execução. Isso acontece com qualquer programa sem assinatura de
+editor conhecido; não significa por si só que o arquivo é malicioso, mas
+só continue se baixou de fonte confiável e o SHA-256 acima conferir.
+Para executar: **Mais informações → Executar assim mesmo**.
+
+Conferir o hash no PowerShell, na pasta do arquivo:
+
+```powershell
+Get-FileHash .\MuseCryptoRadar.exe -Algorithm SHA256
+```
+
+O resultado tem que ser idêntico ao SHA-256 acima; se não for, não
+execute e baixe de novo da fonte original.
+
+> **Sem teste em Windows real:** este `.exe` foi compilado neste Linux
+> (cross-compile Go) e verificado por inspeção do executável (formato PE,
+> ícone/versão embutidos, strings) + testes da lógica do launcher com
+> navegador falso. **Ainda não rodou num Windows de verdade** — o primeiro
+> uso é o teste real. No fallback sem Edge, o servidor local desliga após
+> 30 min de página ociosa (a página já carregada continua funcionando; só
+> recarregar exigiria reabrir o app).
+
+## Reconstruir (fontes Windows)
+
+Fontes e build reproduzível em `~/workspace/windows/muse-crypto-radar/`:
+
+```bash
+cd ~/workspace/windows/muse-crypto-radar
+./build.sh                     # embute o index.html atual do site
+./build.sh caminho/index.html  # re-embute um painel específico
+```
