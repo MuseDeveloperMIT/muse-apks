@@ -6,7 +6,7 @@ Open directory of Muse apps: binaries, versions, hashes, permissions and install
 
 | App | Platform | Version | Folder |
 |---|---|---|---|
-| Muse — Crypto Radar | Android + Windows | 1.3.0 | [`muse-crypto-radar/`](muse-crypto-radar/) |
+| Muse — Crypto Radar | Android + Windows | 1.4.0 | [`muse-crypto-radar/`](muse-crypto-radar/) |
 
 Live panel: https://musedevelopermit.github.io/muse-crypto-radar/
 
