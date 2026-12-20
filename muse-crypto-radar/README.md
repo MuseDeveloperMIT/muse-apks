@@ -5,11 +5,24 @@ fallback embutido). O app só exibe o painel — não calcula score nem veto
 por conta própria; o painel é a única fonte da verdade.
 
 - **Arquivo:** `MuseCryptoRadar.apk` (321.086 bytes)
-- **SHA-256:** `4cdb076971579e0563241993ad08a72c48ea9f2cee8755586ff76fa53b531a17`
-- **Package:** `com.muse.cryptoradar` · **Versão:** 1.3.0 (versionCode 5)
+- **SHA-256:** `60f706e94e43d513143044b8201db532fb3666a5f3f9a1054a5865e9fb939089`
+- **Package:** `com.muse.cryptoradar` · **Versão:** 1.4.0 (versionCode 6)
 - **Android:** mínimo 8.0 (API 26), alvo API 34
 - **Site ao vivo:** https://musedevelopermit.github.io/muse-crypto-radar/
 
+> **v1.4.0 (2026-12-20):** novo Bubble Map com **todas as criptos**
+> do grupo/fonte ativo (contador “X de Y”, agrupado por quote em All
+> quotes). Dá para **arrastar qualquer bolha para qualquer lugar** do
+> mapa (mouse ou toque), fixar onde soltar e salvar o layout só no
+> aparelho, por fonte/quote; bolha movida mantém marcador fantasma e o
+> mapa avisa “Custom layout — bubble placement is not data”.
+> **Clique duplo / toque duplo** numa cripto abre o **heatmap de todas**
+> junto dos dados completos da selecionada (drawer no desktop, folha
+> inferior no celular), com tiles clicáveis, métrica de cor 24h ou score,
+> mini-heatmap de métricas, sparkline e níveis de referência quando
+> pontuada. Pan, zoom com roda/pinch, física de colisão opcional,
+> reset de layout e teclado incluídos. Instala por cima da anterior.
+>
 > **v1.3.0 (2026-12-20):** redundância real de fontes no painel e nos
 > apps, com **seletor de fonte** visível (Auto / Binance / Kraken /
 > Coinbase). No **Auto** (padrão), Binance é a fonte primária e só sai de
@@ -83,24 +96,26 @@ permissão de armazenamento.
 
 ## Verificação feita neste computador
 
-- `aapt dump badging`: package `com.muse.cryptoradar`, versionCode 5,
-  versionName 1.3.0, `sdkVersion 26`, `targetSdkVersion 34`, label
+- `aapt dump badging`: package `com.muse.cryptoradar`, versionCode 6,
+  versionName 1.4.0, `sdkVersion 26`, `targetSdkVersion 34`, label
   "Muse Crypto Radar", atividade inicial `MainActivity`, ícone adaptativo.
 - `aapt dump permissions`: exatamente `INTERNET` +
   `ACCESS_NETWORK_STATE`.
 - `apksigner verify`: assinatura válida (esquemas v2 e v3, 1 signatário).
 - `zipalign -c 4`: OK.
 - Conteúdo do APK: `classes.dex`, ícones (legado quadrado/redondo em 5
-  densidades + adaptativo) e `assets/panel.html` (168.333 bytes, idêntico
+  densidades + adaptativo) e `assets/panel.html` (178.565 bytes, idêntico
   ao `index.html` atual do site na hora do build).
 - Tamanho final: 321.086 bytes; SHA-256 acima. Assinatura com a mesma
   chave das versões anteriores (certificado SHA-256
   `5eed9ec3580fd1018516c87c6382c28a5d9f102ef8d6a9ad59c35fb4dc23200d`),
   então instala por cima da versão anterior.
 
-Não verificado nesta versão: instalação e teste do seletor de fonte no
-seu celular (a lógica foi testada em Chromium headless com falhas
-simuladas de cada fonte e APIs reais via rede).
+Não verificado nesta versão: instalação e teste físico do Bubble Map
+(arrastar/double-tap) no seu celular; a lógica foi testada em Chromium
+headless com fixture de 1.400 pares, drag/persistência/reset, clique
+simples/duplo, double-tap mobile 390px, busca, troca de quote/fonte e
+teclado (19/19 PASS), além do QA do painel (203 PASS / 0 FAIL).
 
 ## Reconstruir (fontes)
 
@@ -126,10 +141,10 @@ Launcher Windows do mesmo painel (launcher Go + Edge `--app`). Sem cálculo
 local de score e sem dados pessoais — o painel é a única
 fonte da verdade. Educacional apenas, não é recomendação de investimento.
 
-- **Arquivo:** `MuseCryptoRadar.exe` (7.308.288 bytes), também em
+- **Arquivo:** `MuseCryptoRadar.exe` (7.318.528 bytes), também em
   `MuseCryptoRadar-windows.zip` (exe + README)
-- **SHA-256:** `b6a0507273162b5a10b7e1feff75e815f23b8ad1869d9201b99eb50eac5e6b13`
-- **Versão:** 1.3.0 (ProductName "Muse Crypto Radar", ícone da marca)
+- **SHA-256:** `7f0bfd27f8b52b623dea5194a4007fa45f9930b6bb4e35ae4b8a564ecfa3290c`
+- **Versão:** 1.4.0 (ProductName "Muse Crypto Radar", ícone da marca)
 - **Requisitos:** Windows 10/11 64-bit + Microsoft Edge (vem com o
   Windows). Sem instalar nada: é só executar o `.exe` (dá para fixar na
   barra de tarefas ou criar atalho). Perfil e log de diagnóstico em
