@@ -5,7 +5,7 @@ fallback embutido). O app só exibe o painel — não calcula score nem veto
 por conta própria; o painel é a única fonte da verdade.
 
 - **Arquivo:** `MuseCryptoRadar.apk` (321.086 bytes)
-- **SHA-256:** `60f706e94e43d513143044b8201db532fb3666a5f3f9a1054a5865e9fb939089`
+- **SHA-256:** `0ef5049f5695d97d789d9de5b2dd109937465e41e989217b2917f74ea3b32c3b`
 - **Package:** `com.muse.cryptoradar` · **Versão:** 1.4.0 (versionCode 6)
 - **Android:** mínimo 8.0 (API 26), alvo API 34
 - **Site ao vivo:** https://musedevelopermit.github.io/muse-crypto-radar/
@@ -141,9 +141,9 @@ Launcher Windows do mesmo painel (launcher Go + Edge `--app`). Sem cálculo
 local de score e sem dados pessoais — o painel é a única
 fonte da verdade. Educacional apenas, não é recomendação de investimento.
 
-- **Arquivo:** `MuseCryptoRadar.exe` (7.318.528 bytes), também em
+- **Arquivo:** `MuseCryptoRadar.exe` (7.319.040 bytes), também em
   `MuseCryptoRadar-windows.zip` (exe + README)
-- **SHA-256:** `7f0bfd27f8b52b623dea5194a4007fa45f9930b6bb4e35ae4b8a564ecfa3290c`
+- **SHA-256:** `dd961dcb18e1a4390d9916126f8a1abe31124acd249e608701a15b71d55cd418`
 - **Versão:** 1.4.0 (ProductName "Muse Crypto Radar", ícone da marca)
 - **Requisitos:** Windows 10/11 64-bit + Microsoft Edge (vem com o
   Windows). Sem instalar nada: é só executar o `.exe` (dá para fixar na
