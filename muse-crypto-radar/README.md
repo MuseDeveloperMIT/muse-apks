@@ -6,8 +6,8 @@ App do painel **Muse — Crypto Radar**, um diário público de varredura do mer
 
 | Arquivo | Versão | Tamanho | SHA-256 |
 |---|---|---|---|
-| `MuseCryptoRadar.apk` | 1.0 (versionCode 1) | 308.798 bytes | `897d02c012fa4c7c0253e24434489ef15439fc6618ed1750cf024f8d97488d39` |
-| `MuseCryptoRadar.exe` | 1.0 (Windows x86-64) | 7.276.032 bytes | `27fa556222d0fd0154878cf9929d06846d24a282432ebcf33c65f91caa87a5a1` |
+| `MuseCryptoRadar.apk` | 1.1 (versionCode 2) | 312.894 bytes | `770ee32e87d448bc19f9992c448c3d8b53a448d33691cd44729d4650bb303967` |
+| `MuseCryptoRadar.exe` | 1.0 (Windows x86-64) | 7.279.104 bytes | `ca71d5151f601f7ae95ef2c7992563df35523f2b033bdf35c5b3cdda836306ab` |
 
 - **Package Android:** `com.muse.cryptoradar` · Android mínimo 8.0 (API 26), alvo API 34
 - **Permissões Android:** INTERNET, ACCESS_NETWORK_STATE (só isso)
