@@ -4,18 +4,23 @@ App Android do painel Muse — Crypto Radar (híbrido remoto-primeiro com
 fallback embutido). O app só exibe o painel — não calcula score nem veto
 por conta própria; o painel é a única fonte da verdade.
 
-- **Arquivo:** `MuseCryptoRadar.apk` (312.894 bytes)
-- **SHA-256:** `4415c4907ad7da495d6cde139e08a8f8298e0e824a9f89b8b55ac9ff0a918a58`
-- **Package:** `com.muse.cryptoradar` · **Versão:** 1.2.1 (versionCode 4)
+- **Arquivo:** `MuseCryptoRadar.apk` (321.086 bytes)
+- **SHA-256:** `4cdb076971579e0563241993ad08a72c48ea9f2cee8755586ff76fa53b531a17`
+- **Package:** `com.muse.cryptoradar` · **Versão:** 1.3.0 (versionCode 5)
 - **Android:** mínimo 8.0 (API 26), alvo API 34
 - **Site ao vivo:** https://musedevelopermit.github.io/muse-crypto-radar/
 
-> **v1.2.1 (2026-12-20):** contador de sessões online ativo no site e
-> nos apps. Ele conta sessões anônimas simultâneas (abas/apps, não
-> pessoas) com heartbeat e expiração; se o serviço cair, mostra "—" em
-> vez de número inventado. Nenhum dado pessoal é enviado e o código não
-> busca, exibe nem registra endereço IP. Instala por cima da versão
-> anterior (mesmo pacote e mesma chave).
+> **v1.3.0 (2026-12-20):** redundância real de fontes no painel e nos
+> apps, com **seletor de fonte** visível (Auto / Binance / Kraken /
+> Coinbase). No **Auto** (padrão), Binance é a fonte primária e só sai de
+> cena se ficar indisponível (timeout, rede/CORS, HTTP 403/418/429/5xx,
+> dado inválido ou velho) — aí Kraken, depois Coinbase, assumem o scan
+> inteiro, rotulados como fallback/degradado, sem misturar universos nem
+> metodologias de breadth. Se você fixar uma fonte manual, a escolha fica
+> salva no app e é respeitada: se ela cair, o painel avisa, mostra a idade
+> do último dado bom e oferece voltar ao Auto — sem troca silenciosa
+> (fallback em modo manual só com o toggle ligado por você). Instala por
+> cima da versão anterior (mesmo pacote e mesma chave).
 
 ## Instalação no seu celular
 
@@ -78,22 +83,24 @@ permissão de armazenamento.
 
 ## Verificação feita neste computador
 
-- `aapt dump badging`: package `com.muse.cryptoradar`, versionCode 4,
-  versionName 1.2.1, `sdkVersion 26`, `targetSdkVersion 34`, label
+- `aapt dump badging`: package `com.muse.cryptoradar`, versionCode 5,
+  versionName 1.3.0, `sdkVersion 26`, `targetSdkVersion 34`, label
   "Muse Crypto Radar", atividade inicial `MainActivity`, ícone adaptativo.
 - `aapt dump permissions`: exatamente `INTERNET` +
   `ACCESS_NETWORK_STATE`.
 - `apksigner verify`: assinatura válida (esquemas v2 e v3, 1 signatário).
 - `zipalign -c 4`: OK.
 - Conteúdo do APK: `classes.dex`, ícones (legado quadrado/redondo em 5
-  densidades + adaptativo) e `assets/panel.html` (145.091 bytes, idêntico
+  densidades + adaptativo) e `assets/panel.html` (168.333 bytes, idêntico
   ao `index.html` atual do site na hora do build).
-- Tamanho final: 312.894 bytes; SHA-256 acima. Assinatura com a mesma
-  chave da v1.0 (fingerprint do certificado idêntico), então instala por
-  cima da versão anterior.
+- Tamanho final: 321.086 bytes; SHA-256 acima. Assinatura com a mesma
+  chave das versões anteriores (certificado SHA-256
+  `5eed9ec3580fd1018516c87c6382c28a5d9f102ef8d6a9ad59c35fb4dc23200d`),
+  então instala por cima da versão anterior.
 
-Não verificado nesta versão: instalação por cima da v1.2 e reteste do
-contador no seu celular.
+Não verificado nesta versão: instalação e teste do seletor de fonte no
+seu celular (a lógica foi testada em Chromium headless com falhas
+simuladas de cada fonte e APIs reais via rede).
 
 ## Reconstruir (fontes)
 
@@ -119,10 +126,10 @@ Launcher Windows do mesmo painel (launcher Go + Edge `--app`). Sem cálculo
 local de score e sem dados pessoais — o painel é a única
 fonte da verdade. Educacional apenas, não é recomendação de investimento.
 
-- **Arquivo:** `MuseCryptoRadar.exe` (7.285.248 bytes), também em
+- **Arquivo:** `MuseCryptoRadar.exe` (7.308.288 bytes), também em
   `MuseCryptoRadar-windows.zip` (exe + README)
-- **SHA-256:** `abf48aadce2058c92ce1014c91c47d103f583bb353ed87bed333edc5b71ef45b`
-- **Versão:** 1.2.1 (ProductName "Muse Crypto Radar", ícone da marca)
+- **SHA-256:** `b6a0507273162b5a10b7e1feff75e815f23b8ad1869d9201b99eb50eac5e6b13`
+- **Versão:** 1.3.0 (ProductName "Muse Crypto Radar", ícone da marca)
 - **Requisitos:** Windows 10/11 64-bit + Microsoft Edge (vem com o
   Windows). Sem instalar nada: é só executar o `.exe` (dá para fixar na
   barra de tarefas ou criar atalho). Perfil e log de diagnóstico em
@@ -135,7 +142,9 @@ fonte da verdade. Educacional apenas, não é recomendação de investimento.
   dedicado em `%LOCALAPPDATA%\MuseCryptoRadar`, separado da sua navegação
   normal no Edge.
 - **Fallback offline:** sem rede, ou sem Edge instalado, o app sobe um
-  servidor HTTP local efêmero (`127.0.0.1`, porta livre) servindo a cópia
+  servidor HTTP local (`127.0.0.1`, porta estável 17341 quando livre —
+  assim a escolha do seletor de fonte e a watchlist persistem no perfil
+  do app — com porta efêmera de reserva) servindo a cópia
   do painel embutida no `.exe`, com banner fixo no topo:
   **"Offline copy — data may be stale"**. Abre no Edge `--app` ou, sem
   Edge, no navegador padrão. A cópia offline não tem stats de track
