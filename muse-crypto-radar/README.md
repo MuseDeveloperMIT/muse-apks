@@ -5,11 +5,18 @@ fallback embutido). O app só exibe o painel — não calcula score nem veto
 por conta própria; o painel é a única fonte da verdade.
 
 - **Arquivo:** `MuseCryptoRadar.apk` (321.086 bytes)
-- **SHA-256:** `4cdb076971579e0563241993ad08a72c48ea9f2cee8755586ff76fa53b531a17`
-- **Package:** `com.muse.cryptoradar` · **Versão:** 1.3.0 (versionCode 5)
+- **SHA-256:** `769c1a71b64bed9ffc075902a62da65a7a1f31616ed86e803b768eba95906445`
+- **Package:** `com.muse.cryptoradar` · **Versão:** 1.5.0 (versionCode 10)
 - **Android:** mínimo 8.0 (API 26), alvo API 34
 - **Site ao vivo:** https://musedevelopermit.github.io/muse-crypto-radar/
 
+> **v1.5.0 (2026-12-20):** seção de resultados das previsões no painel
+> (série principal de setups Watching, win rate com intervalo de Wilson,
+> expectancy bruta/líquida rotulada, MFE/MAE, recortes com denominador e
+> lista auditável de todos os registros selados, sem cherry-picking).
+> Painel embutido idêntico ao site publicado. Instala por cima da versão
+> anterior (mesmo pacote e mesma chave).
+>
 > **v1.3.0 (2026-12-20):** redundância real de fontes no painel e nos
 > apps, com **seletor de fonte** visível (Auto / Binance / Kraken /
 > Coinbase). No **Auto** (padrão), Binance é a fonte primária e só sai de
@@ -83,15 +90,15 @@ permissão de armazenamento.
 
 ## Verificação feita neste computador
 
-- `aapt dump badging`: package `com.muse.cryptoradar`, versionCode 5,
-  versionName 1.3.0, `sdkVersion 26`, `targetSdkVersion 34`, label
+- `aapt dump badging`: package `com.muse.cryptoradar`, versionCode 10,
+  versionName 1.5.0, `sdkVersion 26`, `targetSdkVersion 34`, label
   "Muse Crypto Radar", atividade inicial `MainActivity`, ícone adaptativo.
 - `aapt dump permissions`: exatamente `INTERNET` +
   `ACCESS_NETWORK_STATE`.
 - `apksigner verify`: assinatura válida (esquemas v2 e v3, 1 signatário).
 - `zipalign -c 4`: OK.
 - Conteúdo do APK: `classes.dex`, ícones (legado quadrado/redondo em 5
-  densidades + adaptativo) e `assets/panel.html` (168.333 bytes, idêntico
+  densidades + adaptativo) e `assets/panel.html` (175.142 bytes, idêntico
   ao `index.html` atual do site na hora do build).
 - Tamanho final: 321.086 bytes; SHA-256 acima. Assinatura com a mesma
   chave das versões anteriores (certificado SHA-256
@@ -126,10 +133,10 @@ Launcher Windows do mesmo painel (launcher Go + Edge `--app`). Sem cálculo
 local de score e sem dados pessoais — o painel é a única
 fonte da verdade. Educacional apenas, não é recomendação de investimento.
 
-- **Arquivo:** `MuseCryptoRadar.exe` (7.308.288 bytes), também em
+- **Arquivo:** `MuseCryptoRadar.exe` (7.314.944 bytes), também em
   `MuseCryptoRadar-windows.zip` (exe + README)
-- **SHA-256:** `b6a0507273162b5a10b7e1feff75e815f23b8ad1869d9201b99eb50eac5e6b13`
-- **Versão:** 1.3.0 (ProductName "Muse Crypto Radar", ícone da marca)
+- **SHA-256:** `e81a9d91c984606835d6084ebe1612502000fccca1773d21e1bc9876819479c2`
+- **Versão:** 1.5.0 (ProductName "Muse Crypto Radar", ícone da marca)
 - **Requisitos:** Windows 10/11 64-bit + Microsoft Edge (vem com o
   Windows). Sem instalar nada: é só executar o `.exe` (dá para fixar na
   barra de tarefas ou criar atalho). Perfil e log de diagnóstico em
